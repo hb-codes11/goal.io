@@ -33,47 +33,205 @@ const api = {
   scorers: () => apiFetch('/scorers', 120),
 };
 
+function getSquadForTeam(name) {
+  const defaults = [
+    { name: "GK Player", shirtNumber: 1, position: "Goalkeeper" },
+    { name: "DF Player", shirtNumber: 4, position: "Defender" },
+    { name: "MF Player", shirtNumber: 8, position: "Midfielder" },
+    { name: "FW Player", shirtNumber: 10, position: "Forward" },
+  ];
+  if (name === "Brazil") {
+    return [
+      { name: "Alisson Becker", shirtNumber: 1, position: "Goalkeeper" },
+      { name: "Marquinhos", shirtNumber: 4, position: "Defender" },
+      { name: "Casemiro", shirtNumber: 5, position: "Midfielder" },
+      { name: "Vinicius Jr", shirtNumber: 11, position: "Forward" },
+      { name: "Rodrygo Goes", shirtNumber: 10, position: "Forward" },
+    ];
+  }
+  if (name === "Norway") {
+    return [
+      { name: "Ørjan Nyland", shirtNumber: 1, position: "Goalkeeper" },
+      { name: "Leo Østigård", shirtNumber: 4, position: "Defender" },
+      { name: "Martin Ødegaard", shirtNumber: 10, position: "Midfielder" },
+      { name: "Alexander Sørloth", shirtNumber: 7, position: "Forward" },
+      { name: "Erling Haaland", shirtNumber: 9, position: "Forward" },
+    ];
+  }
+  if (name === "Argentina") {
+    return [
+      { name: "Emiliano Martínez", shirtNumber: 23, position: "Goalkeeper" },
+      { name: "Cristian Romero", shirtNumber: 13, position: "Defender" },
+      { name: "Rodrigo De Paul", shirtNumber: 7, position: "Midfielder" },
+      { name: "Alexis Mac Allister", shirtNumber: 20, position: "Midfielder" },
+      { name: "Lionel Messi", shirtNumber: 10, position: "Forward" },
+    ];
+  }
+  if (name === "Egypt") {
+    return [
+      { name: "Mohamed El Shenawy", shirtNumber: 1, position: "Goalkeeper" },
+      { name: "Ahmed Hegazi", shirtNumber: 6, position: "Defender" },
+      { name: "Mohamed Elneny", shirtNumber: 17, position: "Midfielder" },
+      { name: "Omar Marmoush", shirtNumber: 22, position: "Forward" },
+      { name: "Mohamed Salah", shirtNumber: 10, position: "Forward" },
+    ];
+  }
+  if (name === "France") {
+    return [
+      { name: "Mike Maignan", shirtNumber: 16, position: "Goalkeeper" },
+      { name: "William Saliba", shirtNumber: 4, position: "Defender" },
+      { name: "Aurelien Tchouameni", shirtNumber: 8, position: "Midfielder" },
+      { name: "Antoine Griezmann", shirtNumber: 7, position: "Forward" },
+      { name: "Kylian Mbappé", shirtNumber: 10, position: "Forward" },
+    ];
+  }
+  if (name === "Paraguay") {
+    return [
+      { name: "Gatito Fernández", shirtNumber: 1, position: "Goalkeeper" },
+      { name: "Gustavo Gómez", shirtNumber: 15, position: "Defender" },
+      { name: "Mathías Villasanti", shirtNumber: 14, position: "Midfielder" },
+      { name: "Miguel Almirón", shirtNumber: 10, position: "Forward" },
+      { name: "Julio Enciso", shirtNumber: 19, position: "Forward" },
+    ];
+  }
+  if (name === "Morocco") {
+    return [
+      { name: "Yassine Bounou", shirtNumber: 1, position: "Goalkeeper" },
+      { name: "Achraf Hakimi", shirtNumber: 2, position: "Defender" },
+      { name: "Sofyan Amrabat", shirtNumber: 4, position: "Midfielder" },
+      { name: "Hakim Ziyech", shirtNumber: 7, position: "Forward" },
+      { name: "Youssef En-Nesyri", shirtNumber: 19, position: "Forward" },
+    ];
+  }
+  if (name === "Canada") {
+    return [
+      { name: "Maxime Crépeau", shirtNumber: 16, position: "Goalkeeper" },
+      { name: "Alphonso Davies", shirtNumber: 19, position: "Defender" },
+      { name: "Stephen Eustáquio", shirtNumber: 7, position: "Midfielder" },
+      { name: "Jonathan David", shirtNumber: 20, position: "Forward" },
+      { name: "Cyle Larin", shirtNumber: 9, position: "Forward" },
+    ];
+  }
+  if (name === "Spain") {
+    return [
+      { name: "Unai Simón", shirtNumber: 23, position: "Goalkeeper" },
+      { name: "Robin Le Normand", shirtNumber: 3, position: "Defender" },
+      { name: "Rodri", shirtNumber: 16, position: "Midfielder" },
+      { name: "Lamine Yamal", shirtNumber: 19, position: "Forward" },
+      { name: "Nico Williams", shirtNumber: 17, position: "Forward" },
+    ];
+  }
+  if (name === "Portugal") {
+    return [
+      { name: "Diogo Costa", shirtNumber: 22, position: "Goalkeeper" },
+      { name: "Rúben Dias", shirtNumber: 4, position: "Defender" },
+      { name: "Bruno Fernandes", shirtNumber: 8, position: "Midfielder" },
+      { name: "Bernardo Silva", shirtNumber: 10, position: "Midfielder" },
+      { name: "Cristiano Ronaldo", shirtNumber: 7, position: "Forward" },
+    ];
+  }
+  return defaults;
+}
+
 // Mock fallback data
 let FB_MATCHES = [
   { 
     id: 1, 
     homeTeam: { id: 1, name: "Brazil", shortName: "BRA", crest: null }, 
-    awayTeam: { id: 2, name: "Argentina", shortName: "ARG", crest: null }, 
-    score: { fullTime: { home: 2, away: 1 } }, 
+    awayTeam: { id: 10, name: "Norway", shortName: "NOR", crest: null }, 
+    score: { fullTime: { home: 1, away: 1 } }, 
     status: "IN_PLAY", 
-    minute: "67", 
+    minute: "72", 
     competition: { name: "FIFA World Cup" }, 
-    stage: "GROUP_STAGE", 
-    utcDate: "2026-06-27T14:00:00Z",
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-05T14:00:00Z",
     goals: [
-      { minute: 34, scorer: { name: "Neymar Jr" }, team: { id: 1 } },
-      { minute: 55, scorer: { name: "Lionel Messi" }, team: { id: 2 } },
-      { minute: 62, scorer: { name: "Vinicius Jr" }, team: { id: 1 } },
+      { minute: 28, scorer: { name: "Erling Haaland" }, team: { id: 10 } },
+      { minute: 54, scorer: { name: "Vinicius Jr" }, team: { id: 1 } },
     ],
     bookings: [
-      { minute: 23, player: { name: "Casemiro" }, card: "YELLOW_CARD", team: { id: 1 } },
-      { minute: 67, player: { name: "Cristian Romero" }, card: "YELLOW_CARD", team: { id: 2 } },
+      { minute: 15, player: { name: "Martin Ødegaard" }, card: "YELLOW_CARD", team: { id: 10 } },
+      { minute: 42, player: { name: "Casemiro" }, card: "YELLOW_CARD", team: { id: 1 } },
     ]
   },
   { 
     id: 2, 
-    homeTeam: { id: 1, name: "USA", shortName: "USA", crest: null }, 
-    awayTeam: { id: 2, name: "Ghana", shortName: "GHA", crest: null }, 
-    score: { fullTime: { home: 1, away: 0 } }, 
+    homeTeam: { id: 2, name: "Argentina", shortName: "ARG", crest: null }, 
+    awayTeam: { id: 11, name: "Egypt", shortName: "EGY", crest: null }, 
+    score: { fullTime: { home: 2, away: 0 } }, 
     status: "IN_PLAY", 
-    minute: "45", 
+    minute: "35", 
     competition: { name: "FIFA World Cup" }, 
-    stage: "GROUP_STAGE", 
-    utcDate: "2026-06-27T14:00:00Z",
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-05T16:00:00Z",
     goals: [
-      { minute: 10, scorer: { name: "Christian Pulisic" }, team: { id: 1 } },
+      { minute: 12, scorer: { name: "Lionel Messi" }, team: { id: 2 } },
+      { minute: 31, scorer: { name: "Lautaro Martínez" }, team: { id: 2 } },
     ],
     bookings: [
-      { minute: 30, player: { name: "Weston McKennie" }, card: "YELLOW_CARD", team: { id: 1 } },
+      { minute: 20, player: { name: "Mohamed Elneny" }, card: "YELLOW_CARD", team: { id: 11 } },
     ]
   },
-  { id: 3, homeTeam: { id: 1, name: "France", shortName: "FRA", crest: null }, awayTeam: { id: 2, name: "Morocco", shortName: "MAR", crest: null }, score: { fullTime: { home: 3, away: 1 } }, status: "FINISHED", competition: { name: "FIFA World Cup" }, stage: "GROUP_STAGE", utcDate: "2026-06-26T18:00:00Z" },
-  { id: 4, homeTeam: { id: 1, name: "Spain", shortName: "ESP", crest: null }, awayTeam: { id: 2, name: "Portugal", shortName: "POR", crest: null }, score: { fullTime: { home: null, away: null } }, status: "SCHEDULED", competition: { name: "FIFA World Cup" }, stage: "GROUP_STAGE", utcDate: "2026-06-27T20:00:00Z" },
+  { 
+    id: 3, 
+    homeTeam: { id: 3, name: "France", shortName: "FRA", crest: null }, 
+    awayTeam: { id: 12, name: "Paraguay", shortName: "PAR", crest: null }, 
+    score: { fullTime: { home: 3, away: 1 } }, 
+    status: "FINISHED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-04T18:00:00Z" 
+  },
+  { 
+    id: 4, 
+    homeTeam: { id: 13, name: "Morocco", shortName: "MAR", crest: null }, 
+    awayTeam: { id: 14, name: "Canada", shortName: "CAN", crest: null }, 
+    score: { fullTime: { home: 2, away: 1 } }, 
+    status: "FINISHED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-04T20:00:00Z" 
+  },
+  { 
+    id: 5, 
+    homeTeam: { id: 7, name: "Portugal", shortName: "POR", crest: null }, 
+    awayTeam: { id: 5, name: "Spain", shortName: "ESP", crest: null }, 
+    score: { fullTime: { home: null, away: null } }, 
+    status: "SCHEDULED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-06T18:00:00Z" 
+  },
+  { 
+    id: 6, 
+    homeTeam: { id: 16, name: "Mexico", shortName: "MEX", crest: null }, 
+    awayTeam: { id: 6, name: "England", shortName: "ENG", crest: null }, 
+    score: { fullTime: { home: null, away: null } }, 
+    status: "SCHEDULED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-06T20:00:00Z" 
+  },
+  { 
+    id: 7, 
+    homeTeam: { id: 15, name: "USA", shortName: "USA", crest: null }, 
+    awayTeam: { id: 9, name: "Belgium", shortName: "BEL", crest: null }, 
+    score: { fullTime: { home: null, away: null } }, 
+    status: "SCHEDULED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-07T18:00:00Z" 
+  },
+  { 
+    id: 8, 
+    homeTeam: { id: 17, name: "Switzerland", shortName: "SUI", crest: null }, 
+    awayTeam: { id: 18, name: "Colombia", shortName: "COL", crest: null }, 
+    score: { fullTime: { home: null, away: null } }, 
+    status: "SCHEDULED", 
+    competition: { name: "FIFA World Cup" }, 
+    stage: "ROUND_OF_16", 
+    utcDate: "2026-07-07T20:00:00Z" 
+  },
 ];
 
 // Simulate matches updating
@@ -95,9 +253,13 @@ setInterval(() => {
     // Random goal generator
     if (nextStatus === "IN_PLAY" && Math.random() < 0.05) {
       const isHome = Math.random() < 0.5;
-      const scorer = isHome
-        ? (m.homeTeam.name === "Brazil" ? "Neymar Jr" : "Christian Pulisic")
-        : (m.awayTeam.name === "Argentina" ? "Lionel Messi" : "Mohammed Kudus");
+      const teamName = isHome ? m.homeTeam.name : m.awayTeam.name;
+      let scorer = "Unknown Player";
+      if (teamName === "Brazil") scorer = "Vinicius Jr";
+      else if (teamName === "Norway") scorer = "Erling Haaland";
+      else if (teamName === "Argentina") scorer = "Lionel Messi";
+      else if (teamName === "Egypt") scorer = "Mohamed Salah";
+      else scorer = isHome ? "Home Striker" : "Away Striker";
 
       if (isHome) {
         score.fullTime.home = (score.fullTime.home || 0) + 1;
@@ -108,23 +270,27 @@ setInterval(() => {
       goals.push({
         minute: nextMinute,
         scorer: { name: scorer },
-        team: { id: isHome ? 1 : 2 }
+        team: { id: isHome ? m.homeTeam.id : m.awayTeam.id }
       });
     }
 
     // Random booking generator
     if (nextStatus === "IN_PLAY" && Math.random() < 0.08) {
       const isHome = Math.random() < 0.5;
-      const player = isHome
-        ? (m.homeTeam.name === "Brazil" ? "Casemiro" : "Weston McKennie")
-        : (m.awayTeam.name === "Argentina" ? "Cristian Romero" : "Thomas Partey");
+      const teamName = isHome ? m.homeTeam.name : m.awayTeam.name;
+      let player = "Unknown Player";
+      if (teamName === "Brazil") player = "Casemiro";
+      else if (teamName === "Norway") player = "Martin Ødegaard";
+      else if (teamName === "Argentina") player = "Cristian Romero";
+      else if (teamName === "Egypt") player = "Mohamed Elneny";
+      else player = isHome ? "Home Midfielder" : "Away Midfielder";
       const card = Math.random() < 0.15 ? "RED_CARD" : "YELLOW_CARD";
 
       bookings.push({
         minute: nextMinute,
         player: { name: player },
         card,
-        team: { id: isHome ? 1 : 2 }
+        team: { id: isHome ? m.homeTeam.id : m.awayTeam.id }
       });
     }
 
@@ -1253,28 +1419,16 @@ function MatchDetailPage({ matchId, goBack }) {
             venue: "MetLife Stadium, East Rutherford",
             referee: { name: "Szymon Marciniak" },
             competition: { name: "FIFA World Cup" },
-            stage: "GROUP_STAGE",
+            stage: demoMatch.stage || "ROUND_OF_16",
             homeTeam: {
               ...demoMatch.homeTeam,
               id: demoMatch.homeTeam?.id || 1,
-              squad: [
-                { name: "Alisson Becker", shirtNumber: 1, position: "Goalkeeper" },
-                { name: "Marquinhos", shirtNumber: 4, position: "Defender" },
-                { name: "Casemiro", shirtNumber: 5, position: "Midfielder" },
-                { name: "Neymar Jr", shirtNumber: 10, position: "Forward" },
-                { name: "Vinicius Jr", shirtNumber: 11, position: "Forward" },
-              ]
+              squad: getSquadForTeam(demoMatch.homeTeam?.name)
             },
             awayTeam: {
               ...demoMatch.awayTeam,
               id: demoMatch.awayTeam?.id || 2,
-              squad: [
-                { name: "Emiliano Martínez", shirtNumber: 23, position: "Goalkeeper" },
-                { name: "Cristian Romero", shirtNumber: 13, position: "Defender" },
-                { name: "Rodrigo De Paul", shirtNumber: 7, position: "Midfielder" },
-                { name: "Alexis Mac Allister", shirtNumber: 20, position: "Midfielder" },
-                { name: "Lionel Messi", shirtNumber: 10, position: "Forward" },
-              ]
+              squad: getSquadForTeam(demoMatch.awayTeam?.name)
             },
             goals: demoMatch.goals || [],
             bookings: demoMatch.bookings || []
